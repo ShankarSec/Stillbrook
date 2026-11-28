@@ -1,0 +1,11 @@
+[Unit]
+Description=Stillbrook Lab Network Isolation
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/kali/machine/Stillbrook/scripts/lab_isolation.sh install
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

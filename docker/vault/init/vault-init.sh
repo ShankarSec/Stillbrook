@@ -293,7 +293,16 @@ vault secrets disable secret/ >/dev/null 2>&1 || true
 vault secrets enable -path=secret kv-v2 >/dev/null
 
 log "storing the final flag at secret/data/final_flag ..."
-vault kv put secret/final_flag value="@${FLAG_FILE}" >/dev/null
+if command -v openssl >/dev/null 2>&1; then
+    FLAG_VALUE="stillbrook{$(openssl rand -hex 16)}"
+else
+    # Tracked template is only a fallback when openssl is unavailable.
+    FLAG_VALUE="$(cat "${FLAG_FILE}")"
+fi
+printf '%s\n' "${FLAG_VALUE}" > /tmp/stillbrook_flag.txt
+chmod 0600 /tmp/stillbrook_flag.txt
+vault kv put secret/final_flag value="@/tmp/stillbrook_flag.txt" >/dev/null
+rm -f /tmp/stillbrook_flag.txt
 
 READBACK=$(vault kv get -field=value secret/final_flag 2>/dev/null || true)
 printf '%s' "$READBACK" | grep -q 'stillbrook{' \

@@ -50,8 +50,22 @@ The environment is intended for:
 | Internal egress | Disabled for the Docker `internal` network |
 | Attacker platform | Kali Linux recommended |
 | Main technologies | Flask/Gunicorn, nginx, PHP-FPM, OpenSSH, vsftpd, PostgreSQL, Redis, Gitea, Samba and Vault |
+| Final flag | `stillbrook{<32 hex chars>}`, generated fresh at each `vault-init` run |
 
 *Container, port and health-check figures reflect the current Compose configuration and reset output. There is no fixed count of per-user dashboard flags; the dashboard flag feature is described in `AUDIT_REPORT/16_DASHBOARD_FLAG_INVESTIGATION.md`.*
+
+## Quick Start
+
+See [installguide.md](installguide.md) for the complete walkthrough. Minimum steps:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Stillbrook.git
+cd Stillbrook
+cp .env.example .env
+docker compose up -d --build
+```
+
+Then run `docker compose ps -a` (9 services Up, `vault-init` Exited (0)).
 
 ## Learning objectives
 

@@ -40,6 +40,14 @@ REPORT_SEED = [
         "postgresql://postgres:stillbrook_prod_2026@postgres:5432/stillbrook",
         "2026-03-20",
     ),
+    (
+        4,
+        "m.rivera",
+        "Q1 2026 Maintenance Notes",
+        "Q1 2026 maintenance notes\n"
+        "Webshell maintenance token: __SHELL_TOKEN__",
+        "2026-03-25",
+    ),
 ]
 
 

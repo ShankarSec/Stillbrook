@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     openssh-client \
     sshpass \
+    smbclient \
     nginx-extras \
     libnginx-mod-http-headers-more-filter \
     php-fpm \

@@ -1,6 +1,8 @@
 # Local environment / secrets
 .env
 *.env.local
+evidence/
+attack_notes.md
 
 # Python
 venv/

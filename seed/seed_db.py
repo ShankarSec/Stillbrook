@@ -142,11 +142,14 @@ def seed_reports(reset: bool):
              "Export Log -- Q1 2026\nDB connection for exports: "
              "postgresql://postgres:stillbrook_prod_2026@postgres:5432/stillbrook",
              "2026-03-20"),
+            (4, "m.rivera", "Q1 2026 Maintenance Notes",
+             "Q1 2026 maintenance notes\nWebshell maintenance token: __SHELL_TOKEN__",
+             "2026-03-25"),
         ],
     )
     conn.commit()
     conn.close()
-    print("[seed] reports.db seeded (3 reports)")
+    print("[seed] reports.db seeded (4 reports)")
 
 
 if __name__ == "__main__":

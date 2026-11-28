@@ -13,6 +13,7 @@ exploitable -- matches the project's standard (vuln + detection + test
 as one unit, never a vuln shipped without its matching detection rule).
 """
 from flask import Blueprint, session, render_template, abort
+import os
 
 from app.access_control import login_required
 from app.logging_utils import log_web_event
@@ -90,7 +91,26 @@ DB connection for exports:
 """,
         "created": "2026-03-20",
     },
+    4: {
+        "id": 4,
+        "owner": "m.rivera",
+        "title": "Q1 2026 Maintenance Notes",
+        "content": "Q1 2026 maintenance notes\n"
+                   "Webshell maintenance token: __SHELL_TOKEN__\n",
+        "created": "2026-03-25",
+    },
 }
+
+# web-entrypoint.sh generates a fresh webshell token at every container
+# start. Publish it into the IDOR-visible report so the challenge flow
+# (Stage 4/5 -> Stage 7) still works.
+_SHELL_TOKEN_FILE = "/var/www/html/.shell_token"
+if os.path.exists(_SHELL_TOKEN_FILE):
+    with open(_SHELL_TOKEN_FILE, encoding="utf-8") as _f:
+        _shell_token = _f.read().strip()
+    REPORTS[4]["content"] = REPORTS[4]["content"].replace(
+        "__SHELL_TOKEN__", _shell_token
+    )
 
 
 @finance_bp.route("/finance/")

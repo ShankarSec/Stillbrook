@@ -10,7 +10,7 @@ FROM hashicorp/vault:1.15
 
 USER root
 
-RUN apk add --no-cache curl jq postgresql-client docker-cli samba-client
+RUN apk add --no-cache curl jq postgresql-client docker-cli samba-client openssl
 
 WORKDIR /vault-init
 
