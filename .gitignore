@@ -44,3 +44,4 @@ docker/vaulthost/authorized_keys
 # OS files
 .DS_Store
 Thumbs.db
+docker/vaulthost/flags/keys.env
